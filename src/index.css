@@ -10,7 +10,7 @@ All colors MUST be HSL.
   :root {
     --background: 200 25% 97%;
     --foreground: 200 30% 12%;
-    --background-gradient: linear-gradient(135deg, hsl(200 25% 97%) 0%, hsl(185 25% 96%) 50%, hsl(270 15% 97%) 100%);
+    --background-gradient: linear-gradient(135deg, hsl(185 85% 96%) 0%, hsl(200 70% 95%) 25%, hsl(270 60% 96%) 75%, hsl(45 85% 96%) 100%);
 
     --card: 0 0% 100%;
     --card-foreground: 200 30% 12%;
@@ -72,7 +72,7 @@ All colors MUST be HSL.
   .dark {
     --background: 200 35% 8%;
     --foreground: 200 20% 98%;
-    --background-gradient: linear-gradient(135deg, hsl(200 35% 8%) 0%, hsl(185 30% 10%) 50%, hsl(270 25% 9%) 100%);
+    --background-gradient: linear-gradient(135deg, hsl(185 50% 8%) 0%, hsl(200 45% 10%) 25%, hsl(270 40% 9%) 75%, hsl(45 45% 10%) 100%);
 
     --card: 200 30% 12%;
     --card-foreground: 200 20% 98%;
@@ -143,27 +143,29 @@ All colors MUST be HSL.
   body::before {
     content: '';
     position: fixed;
-    top: -50%;
-    right: -10%;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, hsl(var(--teal-bright) / 0.08) 0%, transparent 70%);
+    top: -20%;
+    right: -5%;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, hsl(var(--teal-bright) / 0.25) 0%, hsl(var(--teal-glow) / 0.15) 35%, transparent 70%);
     border-radius: 50%;
-    animation: float 8s ease-in-out infinite;
+    animation: float 8s ease-in-out infinite, pulse-orb 4s ease-in-out infinite;
     z-index: 0;
+    filter: blur(80px);
   }
   
   body::after {
     content: '';
     position: fixed;
-    bottom: -30%;
-    left: -10%;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, hsl(var(--purple-fun) / 0.06) 0%, transparent 70%);
+    bottom: -20%;
+    left: -5%;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, hsl(var(--purple-fun) / 0.22) 0%, hsl(var(--gold-pop) / 0.15) 35%, transparent 70%);
     border-radius: 50%;
-    animation: float 10s ease-in-out infinite reverse;
+    animation: float 10s ease-in-out infinite reverse, pulse-orb 5s ease-in-out infinite reverse;
     z-index: 0;
+    filter: blur(90px);
   }
   
   #root {
@@ -173,8 +175,14 @@ All colors MUST be HSL.
   
   /* Smooth animations */
   @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(20px, -20px) rotate(3deg); }
+    66% { transform: translate(-20px, -10px) rotate(-3deg); }
+  }
+  
+  @keyframes pulse-orb {
+    0%, 100% { opacity: 0.8; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
   }
   
   @keyframes pulse-glow {
