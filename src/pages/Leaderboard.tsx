@@ -126,43 +126,43 @@ const Leaderboard = () => {
         </Tabs>
 
         {/* Top 3 Podium */}
-        <div className="grid grid-cols-3 gap-3 mb-8 items-end">
+        <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-8 items-end">
           {/* 2nd Place */}
           {entries[1] && (
-            <Card className="p-5 text-center bg-gradient-to-br from-slate-400/20 to-slate-500/10 border-slate-400/40 hover:scale-105 transition-all shadow-[0_0_20px_rgba(148,163,184,0.3)]">
-              <div className="text-4xl mb-2">🥈</div>
-              <p className="text-4xl font-black mb-2">2</p>
-              <div className="flex items-center justify-center gap-1">
-                <p className="text-sm font-bold truncate">{entries[1].username}</p>
-                {entries[1].isVerified && <CheckCircle className="w-3 h-3 text-primary flex-shrink-0" />}
+            <Card className="p-3 sm:p-5 text-center bg-gradient-to-br from-slate-400/20 to-slate-500/10 border-slate-400/40 hover:scale-105 transition-all shadow-[0_0_20px_rgba(148,163,184,0.3)]">
+              <div className="text-2xl sm:text-4xl mb-1 sm:mb-2">🥈</div>
+              <p className="text-2xl sm:text-4xl font-black mb-1 sm:mb-2">2</p>
+              <div className="flex items-center justify-center gap-0.5 sm:gap-1 min-w-0">
+                <p className="text-xs sm:text-sm font-bold truncate min-w-0">{entries[1].username}</p>
+                {entries[1].isVerified && <CheckCircle className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-primary flex-shrink-0" />}
               </div>
-              <p className="text-2xl font-black mt-2 text-slate-400">{sortBy === 'total' ? entries[1].totalLogs : entries[1].weekLogs}</p>
+              <p className="text-lg sm:text-2xl font-black mt-1 sm:mt-2 text-slate-400">{sortBy === 'total' ? entries[1].totalLogs : entries[1].weekLogs}</p>
             </Card>
           )}
 
           {/* 1st Place */}
           {entries[0] && (
-            <Card className="p-6 text-center bg-gradient-to-br from-secondary via-secondary/80 to-secondary/60 border-secondary shadow-[var(--shadow-gold)] transform scale-110 hover:scale-115 transition-all animate-pulse-glow">
-              <div className="text-5xl mb-2">👑</div>
-              <p className="text-5xl font-black mb-2">1</p>
-              <div className="flex items-center justify-center gap-1">
-                <p className="text-base font-black truncate">{entries[0].username}</p>
-                {entries[0].isVerified && <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />}
+            <Card className="p-4 sm:p-6 text-center bg-gradient-to-br from-secondary via-secondary/80 to-secondary/60 border-secondary shadow-[var(--shadow-gold)] transform scale-105 sm:scale-110 hover:scale-110 sm:hover:scale-115 transition-all animate-pulse-glow">
+              <div className="text-3xl sm:text-5xl mb-1 sm:mb-2">👑</div>
+              <p className="text-3xl sm:text-5xl font-black mb-1 sm:mb-2">1</p>
+              <div className="flex items-center justify-center gap-0.5 sm:gap-1 min-w-0">
+                <p className="text-sm sm:text-base font-black truncate min-w-0">{entries[0].username}</p>
+                {entries[0].isVerified && <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 text-primary flex-shrink-0" />}
               </div>
-              <p className="text-3xl font-black mt-2">{sortBy === 'total' ? entries[0].totalLogs : entries[0].weekLogs}</p>
+              <p className="text-2xl sm:text-3xl font-black mt-1 sm:mt-2">{sortBy === 'total' ? entries[0].totalLogs : entries[0].weekLogs}</p>
             </Card>
           )}
 
           {/* 3rd Place */}
           {entries[2] && (
-            <Card className="p-5 text-center bg-gradient-to-br from-amber-600/20 to-amber-700/10 border-amber-600/40 hover:scale-105 transition-all shadow-[0_0_20px_rgba(217,119,6,0.3)]">
-              <div className="text-4xl mb-2">🥉</div>
-              <p className="text-4xl font-black mb-2">3</p>
-              <div className="flex items-center justify-center gap-1">
-                <p className="text-sm font-bold truncate">{entries[2].username}</p>
-                {entries[2].isVerified && <CheckCircle className="w-3 h-3 text-primary flex-shrink-0" />}
+            <Card className="p-3 sm:p-5 text-center bg-gradient-to-br from-amber-600/20 to-amber-700/10 border-amber-600/40 hover:scale-105 transition-all shadow-[0_0_20px_rgba(217,119,6,0.3)]">
+              <div className="text-2xl sm:text-4xl mb-1 sm:mb-2">🥉</div>
+              <p className="text-2xl sm:text-4xl font-black mb-1 sm:mb-2">3</p>
+              <div className="flex items-center justify-center gap-0.5 sm:gap-1 min-w-0">
+                <p className="text-xs sm:text-sm font-bold truncate min-w-0">{entries[2].username}</p>
+                {entries[2].isVerified && <CheckCircle className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-primary flex-shrink-0" />}
               </div>
-              <p className="text-2xl font-black mt-2 text-amber-600">{sortBy === 'total' ? entries[2].totalLogs : entries[2].weekLogs}</p>
+              <p className="text-lg sm:text-2xl font-black mt-1 sm:mt-2 text-amber-600">{sortBy === 'total' ? entries[2].totalLogs : entries[2].weekLogs}</p>
             </Card>
           )}
         </div>

@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
+import { getLeaderboardEntryId, linkLeaderboardToAccount } from '@/lib/leaderboard';
 
 interface AuthContextType {
   user: User | null;
@@ -25,6 +26,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setSession(session);
         setUser(session?.user ?? null);
         setLoading(false);
+        
+        // Link leaderboard entry when user signs in/up
+        if (session?.user) {
+          setTimeout(() => {
+            const entryId = getLeaderboardEntryId();
+            if (entryId) {
+              linkLeaderboardToAccount(entryId, session.user.id).catch(console.error);
+            }
+          }, 0);
+        }
       }
     );
 
