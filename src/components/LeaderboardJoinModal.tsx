@@ -55,11 +55,14 @@ export const LeaderboardJoinModal = ({ open, onJoin, onSkip }: LeaderboardJoinMo
         return;
       }
 
+      // Get current user if authenticated
+      const { data: { user } } = await supabase.auth.getUser();
+
       // Create leaderboard entry
       const { data: entryId, error } = await (supabase as any)
         .rpc('create_leaderboard_entry', { 
           entry_username: trimmed,
-          entry_user_id: null
+          entry_user_id: user?.id || null
         });
 
       if (error) throw error;

@@ -151,7 +151,21 @@ export const addLog = async (log: Omit<PoopLog, "id">): Promise<PoopLog | null> 
 
   // Update leaderboard stats if user has joined
   const { getLeaderboardEntryId, updateLeaderboardStats } = await import('./leaderboard');
-  const entryId = getLeaderboardEntryId();
+  let entryId = getLeaderboardEntryId();
+  
+  // If not in localStorage, check database for authenticated user's entry
+  if (!entryId && user) {
+    const { data: entry } = await (supabase as any)
+      .from('leaderboard')
+      .select('id')
+      .eq('user_id', user.id)
+      .maybeSingle();
+    
+    if (entry) {
+      entryId = entry.id;
+    }
+  }
+  
   if (entryId) {
     await updateLeaderboardStats(entryId);
   }
